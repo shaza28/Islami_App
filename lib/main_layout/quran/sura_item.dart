@@ -1,21 +1,25 @@
 
 import 'package:flutter/material.dart';
-
-import '../../core/assets/assets_manger.dart';
-import '../../core/routes_manger/routes_manger.dart';
-import '../../core/theme/app-colors.dart';
+import 'package:islami/core/prefs_manager/prefs_manager.dart';
+import 'package:islami/models/most_rescent.dart';
 import '../../models/sura_model.dart';
+import '../../core/resources/assets/assets_manger.dart';
+import '../../core/resources/routes_manger/routes_manger.dart';
+import '../../core/resources/theme/app-colors.dart';
+import 'most_recent_suras.dart';
 
 class SuraItem extends StatelessWidget {
+  const SuraItem({super.key, required this.sura,required this.mostRecentKey});
   final SuraModel sura;
-
-  const SuraItem({super.key, required this.sura});
+  final GlobalKey<MostRecentSurasState>mostRecentKey;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap:(){
-        Navigator.pushNamed(context,RoutesManger.suraDetails,arguments: sura);
+        MostRecent.addMostRecent(sura);
+         PrefsManager.saveSuraIndex(sura.suraIndex);
+        Navigator.pushNamed(context,RoutesManager.suraDetails,arguments:SuraDetailArguemnts(sura: sura, mostRecentKey: mostRecentKey));
       },
        child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -70,4 +74,11 @@ class SuraItem extends StatelessWidget {
     );
 
   }
+}
+class SuraDetailArguemnts {
+  SuraModel sura;
+  GlobalKey<MostRecentSurasState>mostRecentKey;
+
+  SuraDetailArguemnts({required this.sura, required this.mostRecentKey});
+
 }

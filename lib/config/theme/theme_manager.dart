@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app-colors.dart';
+import '../../core/resources/theme/app-colors.dart';
+
 
 class ThemeManager {
   static final ThemeData light = ThemeData(

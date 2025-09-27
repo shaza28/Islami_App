@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app-colors.dart';
+import '../../core/resources/theme/app-colors.dart';
+
+
 
 class VerseItem extends StatelessWidget {
   String verse;

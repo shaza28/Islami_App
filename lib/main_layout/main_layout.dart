@@ -1,13 +1,11 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:islami/main_layout/quran/quran_tab.dart';
 import 'package:islami/main_layout/radio/radio_tab.dart';
 import 'package:islami/main_layout/tasbeh/tasbeh_tab.dart';
 import 'package:islami/main_layout/time/time_tab.dart';
 
-import '../core/assets/assets_manger.dart';
-import '../core/theme/app-colors.dart';
+import '../core/resources/assets/assets_manger.dart';
+import '../core/resources/theme/app-colors.dart';
 import 'hadith/hadith_tab.dart';
 
 class MainLayout extends StatefulWidget {
@@ -92,5 +90,4 @@ class _MainLayoutState extends State<MainLayout> {
     setState(() {
       selectedIndex = newIndex;
     });
-  }
-}
+  }}

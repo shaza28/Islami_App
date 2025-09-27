@@ -1,34 +1,41 @@
-
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/assets/assets_manger.dart';
-import '../../core/routes_manger/routes_manger.dart';
-import '../../core/theme/app-colors.dart';
+
+import '../../core/resources/assets/assets_manger.dart';
+import '../../core/resources/routes_manger/routes_manger.dart';
+import '../../core/resources/theme/app-colors.dart';
+
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<StatefulWidget> createState() => _SplashScreenState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    navigate(); // افضل انى اعمل fuction بدل ما احط ال logic in initState
-    ; //من غير ما يكون فى arrowback
+    navigate();
   }
 
-  void navigate() {
-    Future.delayed(const Duration(seconds: 2), () {
-      Navigator.pushReplacementNamed(context, RoutesManger.mainLayout);
-    });
+  void navigate() async {
+    await Future.delayed(const Duration(seconds: 2)); // انتظار 2 ثانية
+
+    final prefs = await SharedPreferences.getInstance();
+    final seenOnBoarding = prefs.getBool("onBoardingSeen") ?? false;
+
+    if (seenOnBoarding) {
+      Navigator.pushReplacementNamed(context, RoutesManager.mainLayout);
+    } else {
+      Navigator.pushReplacementNamed(context, RoutesManager.onBoarding);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    // وبعدين يستنى 2 ثانية وبعدين يتنقل للاسكرينة الجاية
     return Scaffold(
       backgroundColor: AppColors.black,
       body: Center(
@@ -36,9 +43,9 @@ class _SplashScreenState extends State<SplashScreen> {
           padding: const EdgeInsets.symmetric(vertical: 32),
           child: Column(
             children: [
-              const Spacer(flex: 10), // مسافة فوق
+              const Spacer(flex: 10),
               Image.asset(AppImages.splashLogo),
-              const Spacer(flex: 7), // مسافة تحت
+              const Spacer(flex: 7),
               Image.asset(
                 AppImages.branding,
                 width: 200,

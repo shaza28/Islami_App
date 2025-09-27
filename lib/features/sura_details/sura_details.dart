@@ -2,10 +2,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:islami/features/sura_details/verse_item.dart';
+import 'package:islami/main_layout/quran/sura_item.dart';
 
-import '../../core/assets/assets_manger.dart';
-import '../../core/theme/app-colors.dart';
+
 import '../../models/sura_model.dart';
+import '../../core/resources/assets/assets_manger.dart';
+import '../../core/resources/theme/app-colors.dart';
 
 class SuraDetails extends StatefulWidget {
   const SuraDetails({super.key});
@@ -15,25 +17,30 @@ class SuraDetails extends StatefulWidget {
 }
 
 class _SuraDetailsState extends State<SuraDetails> {
-  late SuraModel suraArguments;
+  late SuraDetailArguemnts suraArguments;
 List<String>verses=[];
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    suraArguments = ModalRoute.of(context)?.settings.arguments as SuraModel;
-    loadSuraContent(suraArguments.suraIndex); // استدعاء هنا مرة واحدة
+    suraArguments = ModalRoute.of(context)?.settings.arguments as SuraDetailArguemnts;
+    loadSuraContent(suraArguments.sura.suraIndex); // استدعاء هنا مرة واحدة
+  }
+  @override
+  void dispose(){
+    super.dispose();
+    suraArguments.mostRecentKey.currentState?.fetchMostRecent();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(suraArguments.suraNameEn),
+        title: Text(suraArguments.sura.suraNameEn),
         centerTitle: true,
       ),
       body: Column(
-        children: [.
+        children: [
           Stack(
             alignment: Alignment.center,
             children: [
@@ -42,7 +49,7 @@ List<String>verses=[];
                 children: [
                   Image.asset(AppImages.imgLeftCorner),
                   Text(
-                    suraArguments.suraNameAr,
+                    suraArguments.sura.suraNameAr,
                     style: TextStyle(
                       color: AppColors.gold,
                       fontWeight: FontWeight.bold,
@@ -86,8 +93,8 @@ List<String>verses=[];
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/assets/assets_manger.dart';
-import '../../core/theme/app-colors.dart';
+import '../../resources/assets/assets_manger.dart';
+import '../../resources/theme/app-colors.dart';
 import '../../models/sura_model.dart';
 
 class SuraDetails extends StatefulWidget {

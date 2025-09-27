@@ -4,8 +4,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../core/assets/assets_manger.dart';
-import '../../core/theme/app-colors.dart';
+import '../../core/resources/assets/assets_manger.dart';
+import '../../core/resources/theme/app-colors.dart';
 
 class TasbehTab extends StatefulWidget {
   const TasbehTab({super.key});

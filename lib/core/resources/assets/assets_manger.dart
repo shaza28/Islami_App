@@ -14,6 +14,14 @@
   static const String imgRightCorner="$base/img_right_corner.png";
   static const String imgLeftCorner="$base/img_left_corner.png";
   static const String bottomDecoration="$base/bottom_decoration.png";
+  static const String hadithBackground ="$base/hadith_background.png";
+  static const String hadithCardBackground="$base/hadith_card.png";
+  static const String firstScreen="$base/first_screen.png";
+  static const String secondScreen="$base/second_screen.png";
+  static const String thirdScreen="$base/third_screen.png";
+  static const String fourthScreen="$base/fourth_screen.png";
+  static const String fifthScreen="$base/fifth_screen.png";
+
 }
 class IconAssets{
   IconAssets._();

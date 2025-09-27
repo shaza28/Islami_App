@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 
 import 'config/theme/theme_manager.dart';
-import 'core/routes_manger/routes_manger.dart';
+import 'core/resources/routes_manger/routes_manger.dart';
 
 void main() {
   runApp(EslamiApp());
@@ -17,8 +17,8 @@ class EslamiApp extends StatelessWidget {
       themeMode:ThemeMode.light ,
       //themeMode:ThemeMode.system , على حسب الجهاز
       debugShowCheckedModeBanner: false,
-      routes: RoutesManger.routes,
-      initialRoute: RoutesManger.splash,
+      routes: RoutesManager.routes,
+      initialRoute: RoutesManager.splash
     );
   }
 }

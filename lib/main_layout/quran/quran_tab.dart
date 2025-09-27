@@ -1,11 +1,12 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:islami/main_layout/quran/most_recent_suras.dart';
 import 'package:islami/main_layout/quran/sura_item.dart';
 
-import '../../core/assets/assets_manger.dart';
-import '../../core/theme/app-colors.dart';
 import '../../models/sura_model.dart';
+import '../../core/resources/assets/assets_manger.dart';
+import '../../core/resources/theme/app-colors.dart';
 import 'most_recent_item.dart';
 
 class QuranTab extends StatefulWidget {
@@ -17,7 +18,7 @@ class QuranTab extends StatefulWidget {
 
 class _QuranTabState extends State<QuranTab> {
   List<SuraModel> filteredSuras = SuraModel.suras;
-
+ GlobalKey<MostRecentSurasState>mostRecentKey=GlobalKey<MostRecentSurasState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -73,25 +74,9 @@ class _QuranTabState extends State<QuranTab> {
               ),
               const SizedBox(height: 20),
 
-              Text(
-                "Most Recently",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.ofwhite,
-                ),
-              ),
+
               const SizedBox(height: 10),
-              SizedBox(
-                height: 150,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  separatorBuilder: (context, index) =>
-                  const SizedBox(width: 8),
-                  itemBuilder: (context, index) => MostRecentItem(),
-                  itemCount: 10,
-                ),
-              ),
+              MostRecentSuras(),
               const SizedBox(height: 10),
 
               Text(
@@ -114,7 +99,7 @@ class _QuranTabState extends State<QuranTab> {
                   endIndent: 20,
                 ),
                 itemBuilder: (context, index) => SuraItem(
-                  sura: filteredSuras[index],
+                  sura: filteredSuras[index], mostRecentKey:mostRecentKey,
                 ),
                 itemCount: filteredSuras.length,
               ),
